@@ -18,12 +18,15 @@ const BLACK = rgb(0.1, 0.1, 0.12);
 const GRAY_444 = rgb(0.27, 0.27, 0.27); // #444
 const LIGHT_GRAY = rgb(0.92, 0.92, 0.94);
 
+/** Imagem da assinatura no comprovante (public/eb512dee-...png) */
+const SIGNATURE_IMAGE_PATH = "/eb512dee-148f-4e83-be3f-a3ba9fc28323_b64ba059-bcef-47fd-9823-99b6716ba7eb.png";
+
 const MOCK_ISSUE = {
   issueDate: "02/03/2026",
   issueTime: "14:32",
   city: "São Paulo",
-  entryTerm: "E2025/1",
-  termLabel: "1º Semestre de 2025",
+  entryTerm: "E2026/1",
+  termLabel: "1º Semestre de 2026",
   courseDuration: "8 (OITO)",
   modality: "EAD - Educação a Distância",
   authResolution: "Resolução CONSUN da UCA, de 01/10/2022",
@@ -94,6 +97,17 @@ export async function generateEnrollmentCertificatePdf(): Promise<Uint8Array> {
 
   const bold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
   const regular = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+  let signatureImage: Awaited<ReturnType<PDFDocument["embedPng"]>> | null = null;
+  try {
+    const base = typeof window !== "undefined" ? window.location.origin : "";
+    const sigResponse = await fetch(`${base}${SIGNATURE_IMAGE_PATH}`);
+    if (!sigResponse.ok) throw new Error("Assinatura não encontrada");
+    const sigBytes = new Uint8Array(await sigResponse.arrayBuffer());
+    signatureImage = await pdfDoc.embedPng(sigBytes);
+  } catch {
+    // Se falhar (arquivo não existe em public/ ou rede), o PDF é gerado sem a imagem
+  }
 
   let y = PAGE_HEIGHT - MARGIN_TOP;
 
@@ -204,19 +218,34 @@ export async function generateEnrollmentCertificatePdf(): Promise<Uint8Array> {
     color: BLUE,
   });
 
-  // Data e assinatura (direita); linha 200px (150pt)
-  const rightX = PAGE_WIDTH - MARGIN_LR;
+  // Data e assinatura (mais ao centro); linha 150pt
+  const sigBlockOffset = 70; // desloca bloco (data + assinatura) para o centro
+  const rightX = PAGE_WIDTH - MARGIN_LR - sigBlockOffset;
   const sigLineW = 150;
+  const dateY = y + 12; // sobe o texto da data
   const dateStr = `${MOCK_ISSUE.city}, ${formatLongDate(MOCK_ISSUE.issueDate)}`;
   page.drawText(dateStr, {
     x: rightX - regular.widthOfTextAtSize(dateStr, 10),
-    y: y - 8,
+    y: dateY,
     size: 10,
     font: regular,
     color: BLACK,
   });
 
   const sigLineY = y - 28;
+
+  if (signatureImage) {
+    const sigDrawW = 95;
+    const sigDrawH = (signatureImage.height / signatureImage.width) * sigDrawW;
+    const sigDrawHCapped = Math.min(sigDrawH, 38);
+    page.drawImage(signatureImage, {
+      x: rightX - sigDrawW,
+      y: sigLineY + 2,
+      width: sigDrawW,
+      height: sigDrawHCapped,
+    });
+  }
+
   page.drawLine({
     start: { x: rightX - sigLineW, y: sigLineY },
     end: { x: rightX, y: sigLineY },

@@ -3,9 +3,9 @@ export const student = {
   name: "Gabriel Oliveira Menezes de Carvalho",
   course: "Engenharia de Software",
   enrollment: "202512345",
-  cpf: "123.456.789-00",
+  cpf: "48354995810",
   email: "gabriel.oliveira@universidade.edu",
-  semester: "6º Semestre",
+  semester: "7º Semestre",
   validity: "12/2027",
   /** URL da foto do aluno (ex: foto do perfil ou placeholder) */
   photoUrl: "/fotomock.jpeg",

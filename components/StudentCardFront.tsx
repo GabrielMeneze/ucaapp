@@ -67,7 +67,7 @@ export function StudentCardFront({
             {course}
           </p>
           <p className="mt-1.5 text-sm text-slate-500">
-            RGM {enrollment}
+            RGM {enrollment.padStart(11, "0")}
           </p>
           <p className="text-sm text-slate-500">
             Válido até {validity}
