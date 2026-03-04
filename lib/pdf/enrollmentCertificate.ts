@@ -41,7 +41,7 @@ function formatLongDate(ddMmYyyy: string): string {
 function drawJustifiedParagraph(
   page: ReturnType<PDFDocument["getPages"]>[0],
   text: string,
-  opts: { x: number; y: number; maxWidth: number; fontSize: number; lineHeight: number; font: ReturnType<PDFDocument["embedFont"]>; bold: ReturnType<PDFDocument["embedFont"]>; useBold?: boolean }
+  opts: { x: number; y: number; maxWidth: number; fontSize: number; lineHeight: number; font: Awaited<ReturnType<PDFDocument["embedFont"]>>; bold: Awaited<ReturnType<PDFDocument["embedFont"]>>; useBold?: boolean }
 ) {
   const { x, y, maxWidth, fontSize, lineHeight, font, bold, useBold = false } = opts;
   const f = useBold ? bold : font;
