@@ -21,17 +21,17 @@ export function StudentCardFront({
 }: StudentCardFrontProps) {
   const photoSrc = photoUrl || "https://picsum.photos/200/200";
 
-  const noiseDataUrl =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
-
   return (
     <div
       className="relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-gradient-to-br from-white to-slate-50 p-4 shadow-[0_10px_25px_rgba(0,0,0,0.15)]"
     >
-      {/* Textura de fundo sutil */}
+      {/* Textura de fundo – pontinhos em CSS (funciona em todo navegador) */}
       <div
-        className="pointer-events-none absolute inset-0 rounded-xl opacity-[0.08] mix-blend-multiply"
-        style={{ backgroundImage: `url("${noiseDataUrl}")`, backgroundSize: "200px 200px" }}
+        className="pointer-events-none absolute inset-0 rounded-xl opacity-30"
+        style={{
+          backgroundImage: `radial-gradient(circle at 50% 50%, rgba(80, 80, 80, 0.25) 0.5px, transparent 0.5px)`,
+          backgroundSize: "5px 5px",
+        }}
         aria-hidden
       />
       {/* Conteúdo principal (espaço para barra ALUNO à direita) */}
