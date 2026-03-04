@@ -21,15 +21,24 @@ export function StudentCardFront({
 }: StudentCardFrontProps) {
   const photoSrc = photoUrl || "https://picsum.photos/200/200";
 
+  const noiseDataUrl =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
+
   return (
     <div
       className="relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-gradient-to-br from-white to-slate-50 p-4 shadow-[0_10px_25px_rgba(0,0,0,0.15)]"
     >
+      {/* Textura de fundo sutil */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-xl opacity-[0.08] mix-blend-multiply"
+        style={{ backgroundImage: `url("${noiseDataUrl}")`, backgroundSize: "200px 200px" }}
+        aria-hidden
+      />
       {/* Conteúdo principal (espaço para barra ALUNO à direita) */}
-      <div className="flex min-h-0 flex-1 flex-col pr-16">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col pr-16">
         {/* Header institucional */}
         <div className="flex items-center gap-3 border-b border-slate-100 pb-2">
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 shadow-sm">
+          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border-2 border-slate-500 bg-slate-100 shadow-sm">
             <Image
               src={photoSrc}
               alt="Foto do aluno"
@@ -43,7 +52,7 @@ export function StudentCardFront({
             <span className="text-2xl font-bold tracking-wide text-blue-700">
               UCA
             </span>
-            <span className="text-sm tracking-[0.2em] text-gray-500 uppercase">
+            <span className="text-sm tracking-[0.2em] text-blue-700 uppercase">
               UNIVERSIDADE
             </span>
           </div>
