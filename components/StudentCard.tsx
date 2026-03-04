@@ -41,9 +41,9 @@ export function StudentCard({
       className="relative mx-auto block w-full max-w-sm cursor-pointer rounded-xl border-0 bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 md:max-w-md"
       aria-label="Virar carteirinha"
     >
-      <div className="relative w-full aspect-[1.6] [perspective:1200px]">
+      <div className="relative w-full aspect-[1.35] md:aspect-[1.6] [perspective:1200px]">
         <motion.div
-          className="relative h-full w-full overflow-hidden rounded-xl"
+          className="relative h-full w-full overflow-hidden rounded-xl border-2 border-slate-200"
           whileHover={{ scale: 1.02, boxShadow: "0 12px 32px rgba(15,23,42,0.25)" }}
           transition={{ type: "spring", stiffness: 300, damping: 24 }}
         >

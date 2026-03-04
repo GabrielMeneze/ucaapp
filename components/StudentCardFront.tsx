@@ -1,6 +1,5 @@
 "use client";
 
-import { QRCodeSVG } from "qrcode.react";
 import Image from "next/image";
 
 type StudentCardFrontProps = {
@@ -20,32 +19,31 @@ export function StudentCardFront({
   photoUrl,
   showDemoNotice = false,
 }: StudentCardFrontProps) {
-  const qrValue = enrollment || "STU";
   const photoSrc = photoUrl || "https://picsum.photos/200/200";
 
   return (
     <div
-      className="relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-gradient-to-br from-white to-slate-50 p-3 shadow-[0_10px_25px_rgba(0,0,0,0.15)]"
+      className="relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-gradient-to-br from-white to-slate-50 p-4 shadow-[0_10px_25px_rgba(0,0,0,0.15)]"
     >
       {/* Conteúdo principal (espaço para barra ALUNO à direita) */}
-      <div className="flex min-h-0 flex-1 flex-col pr-14">
+      <div className="flex min-h-0 flex-1 flex-col pr-16">
         {/* Header institucional */}
         <div className="flex items-center gap-3 border-b border-slate-100 pb-2">
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 shadow-sm">
+          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 shadow-sm">
             <Image
               src={photoSrc}
               alt="Foto do aluno"
               fill
               className="object-cover"
-              sizes="80px"
+              sizes="96px"
               unoptimized={photoSrc.startsWith("https://picsum")}
             />
           </div>
           <div className="flex flex-1 flex-col items-center justify-center mr-4">
-            <span className="text-xl font-bold tracking-wide text-blue-700">
+            <span className="text-2xl font-bold tracking-wide text-blue-700">
               UCA
             </span>
-            <span className="text-xs tracking-[0.2em] text-gray-500 uppercase">
+            <span className="text-sm tracking-[0.2em] text-gray-500 uppercase">
               UNIVERSIDADE
             </span>
           </div>
@@ -53,43 +51,28 @@ export function StudentCardFront({
 
         {/* Dados do aluno – centro visual do card */}
         <div className="flex flex-1 flex-col items-center justify-center text-center py-2">
-          <h2 className="text-lg font-semibold text-slate-800 max-w-[260px] leading-tight">
+          <h2 className="text-xl font-semibold text-slate-800 max-w-[260px] leading-tight">
             {name}
           </h2>
-          <p className="mt-0.5 text-sm text-slate-600">
+          <p className="mt-0.5 text-base text-slate-600">
             {course}
           </p>
-          <p className="mt-1.5 text-xs text-slate-500">
+          <p className="mt-1.5 text-sm text-slate-500">
             RGM {enrollment}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-sm text-slate-500">
             Válido até {validity}
           </p>
-        </div>
-
-        {/* QR Code – parte inferior */}
-        <div className="border-t border-slate-100 pt-2 flex justify-center">
-          <div className="flex flex-col items-center gap-1.5 rounded-md bg-white px-2.5 py-1.5 shadow-sm">
-            <QRCodeSVG
-              value={qrValue}
-              size={72}
-              level="M"
-              includeMargin={false}
-            />
-            <span className="text-[9px] text-slate-400">
-              Verificação digital
-            </span>
-          </div>
         </div>
       </div>
 
       {/* Barra lateral ALUNO */}
       <div
-        className="absolute right-0 top-0 flex h-full w-14 items-center justify-center rounded-r-xl bg-gradient-to-b from-blue-600 via-indigo-600 to-indigo-700"
+        className="absolute right-0 top-0 flex h-full w-16 items-center justify-center rounded-r-xl bg-gradient-to-b from-blue-600 via-indigo-600 to-indigo-700"
         aria-hidden
       >
         <span
-          className="text-white font-semibold tracking-[0.25em] text-sm"
+          className="text-white font-semibold tracking-[0.25em] text-base"
           style={{ transform: "rotate(-90deg)" }}
         >
           ALUNO
