@@ -8,7 +8,7 @@ import { generateEnrollmentCertificatePdf } from "@/lib/pdf/enrollmentCertificat
 
 async function handleDownloadDeclaration() {
   const pdfBytes = await generateEnrollmentCertificatePdf();
-  const blob = new Blob([pdfBytes], { type: "application/pdf" });
+  const blob = new Blob([pdfBytes as BlobPart], { type: "application/pdf" });
   const url = URL.createObjectURL(blob);
 
   const link = document.createElement("a");
